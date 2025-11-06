@@ -1,0 +1,179 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white overflow-hidden">
+
+  <!-- Animated Background -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="relative z-50 px-6 py-4 backdrop-blur-lg bg-white/10 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <img src="assets/logo.png" class="w-[8rem] object-contain">
+      </div>
+
+      <div class="hidden md:flex space-x-8">
+        <a *ngFor="let item of navItems"
+           [href]="'#' + item.toLowerCase()"
+           class="hover:text-yellow-400 transition-colors duration-300 cursor-pointer">
+          {{ item }}
+        </a>
+      </div>
+
+      <button (click)="downloadApp()" class="hidden md:block px-6 py-2 bg-gradient-to-r from-yellow-500 to-blue-500 rounded-full hover:shadow-lg hover:shadow-yellow-500/50 transition-all duration-300 hover:scale-105">
+        Descargar App
+      </button>
+
+      <button class="md:hidden" (click)="toggleMenu()">
+        <lucide-angular [img]="menuOpen ? X : Menu"></lucide-angular>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div *ngIf="menuOpen" class="md:hidden absolute top-full left-0 right-0 bg-slate-900/95 backdrop-blur-lg border-b border-white/10 p-6 space-y-4 animate-slideDown">
+      <a *ngFor="let item of navItems"
+         [href]="'#' + item.toLowerCase()"
+         class="block hover:text-yellow-400 transition-colors duration-300">
+        {{ item }}
+      </a>
+      <button (click)="downloadApp()" class="w-full px-6 py-2 bg-gradient-to-r from-yellow-500 to-blue-500 rounded-full">
+        Descargar App
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="relative z-10 max-w-7xl mx-auto px-6 py-24 md:py-32">
+    <div class="text-center space-y-8" [ngStyle]="getParallaxStyle()">
+
+      <div class="inline-block animate-bounce">
+        <div class="px-4 py-2 bg-yellow-500/20 backdrop-blur-sm rounded-full border border-yellow-500/30 text-sm">
+          🚖 Tu taxi seguro en Colombia
+        </div>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+        <span class="bg-gradient-to-r from-yellow-400 via-blue-400 to-yellow-400 bg-clip-text text-transparent animate-pulse">
+          Viaja Seguro
+        </span>
+        <br />
+        Con BuenTaxi
+      </h1>
+
+      <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
+        Conoce tu conductor, comparte tu viaje y califica el servicio. La forma más segura de tomar taxi en Colombia.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
+        <button (click)="downloadApp()" class="group px-8 py-4 bg-gradient-to-r from-yellow-500 to-blue-500 rounded-full text-lg font-semibold hover:shadow-2xl hover:shadow-yellow-500/50 transition-all duration-300 hover:scale-110 flex items-center space-x-2">
+          <span>Descargar Ahora</span>
+          <lucide-angular [img]="ChevronRight" class="group-hover:translate-x-1 transition-transform"></lucide-angular>
+        </button>
+        <button class="px-8 py-4 bg-white/10 backdrop-blur-sm rounded-full text-lg font-semibold border border-white/20 hover:bg-white/20 transition-all duration-300">
+          Ver Cómo Funciona
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-8 pt-16 max-w-3xl mx-auto">
+        <div *ngFor="let stat of stats; let i = index"
+             class="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 hover:scale-105 animate-fadeInUp"
+             [style.animation-delay]="i * 0.2 + 's'">
+          <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-yellow-400 to-blue-400 bg-clip-text text-transparent">
+            {{ stat.value }}
+          </div>
+          <div class="text-sm text-gray-400 mt-2">{{ stat.label }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="características" class="relative z-10 max-w-7xl mx-auto px-6 py-24">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">
+        ¿Por qué elegir BuenTaxi?
+      </h2>
+      <p class="text-xl text-gray-400">Seguridad y transparencia en cada viaje</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div *ngFor="let feature of features; let i = index"
+           [class]="'p-8 rounded-2xl border transition-all duration-500 cursor-pointer ' +
+                    (activeFeature === i
+                      ? 'bg-gradient-to-br from-yellow-500/20 to-blue-500/20 border-yellow-500/50 scale-105 shadow-2xl shadow-yellow-500/30'
+                      : 'bg-white/5 border-white/10 hover:bg-white/10')"
+           (mouseenter)="setActiveFeature(i)">
+        <div [class]="'w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-500 to-blue-500 flex items-center justify-center mb-6 transition-transform duration-300 ' + (activeFeature === i ? 'scale-110 rotate-6' : '')">
+          <lucide-angular [img]="getIconComponent(feature.icon)" class="w-8 h-8"></lucide-angular>
+        </div>
+        <h3 class="text-2xl font-bold mb-4">{{ feature.title }}</h3>
+        <p class="text-gray-400">{{ feature.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="equipo" class="relative z-10 max-w-7xl mx-auto px-6 py-24">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">
+        Nuestro Equipo
+      </h2>
+      <p class="text-xl text-gray-400">Conoce a las personas detrás de BuenTaxi</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div *ngFor="let member of team; let i = index"
+           class="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 hover:scale-105 animate-fadeInUp"
+           [style.animation-delay]="i * 0.1 + 's'">
+        <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-yellow-400/50">
+          <img [src]="member.image" [alt]="member.name" class="w-full h-full object-cover">
+        </div>
+        <h3 class="text-xl font-bold mb-2">{{ member.name }}</h3>
+        <p class="text-gray-400">{{ member.role }}</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CTA Section -->
+  <section id="contacto" class="relative z-10 max-w-5xl mx-auto px-6 py-24">
+    <div class="bg-gradient-to-r from-yellow-600 to-blue-600 rounded-3xl p-12 md:p-16 text-center relative overflow-hidden">
+      <div class="absolute inset-0 bg-black/20"></div>
+      <div class="relative z-10 space-y-6">
+        <img src="assets/logo.png" class="w-[8rem] mx-auto animate-bounce object-contain">
+        <h2 class="text-4xl md:text-5xl font-bold">
+          ¿Listo para viajar seguro?
+        </h2>
+        <p class="text-xl text-yellow-100 max-w-2xl mx-auto">
+          Únete a miles de usuarios que ya confían en BuenTaxi para sus viajes diarios en Colombia
+        </p>
+        <button (click)="downloadApp()" class="px-10 py-4 bg-white text-blue-600 rounded-full text-lg font-bold hover:scale-110 transition-transform duration-300 shadow-2xl">
+          Descargar App - Es Gratis
+        </button>
+
+        <div class="pt-8 space-y-2">
+          <p class="flex items-center justify-center space-x-2 text-yellow-100">
+            <lucide-angular [img]="Mail" class="w-5 h-5"></lucide-angular>
+            <span>buentaxicol&#64;gmail.com</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 mt-24 py-12 bg-black/20 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+      <div class="flex items-center justify-center space-x-2">
+        <img src="assets/logo.png" class="w-[8rem] object-contain">
+      </div>
+      <p class="text-gray-400">Operado por INNLAB S.A.S. - Sictaxi-BuenTaxi</p>
+      <p class="text-gray-400">Santa Marta, Magdalena, Colombia</p>
+      <p class="text-gray-500 text-sm">© 2025 BuenTaxi. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</div>
