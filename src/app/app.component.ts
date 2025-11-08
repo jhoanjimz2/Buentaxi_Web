@@ -9,5 +9,5 @@ import { LandingComponent } from './components/landing/landing.component';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'landing-page-moderna';
+  title = 'landing-page-moderna'
 }
