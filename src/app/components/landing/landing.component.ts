@@ -1,7 +1,7 @@
 // ============================================
 // landing.component.ts
 // ============================================
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener }                                                  from '@angular/core';
 import { CommonModule }                                                                                from '@angular/common';
 import { LucideAngularModule, Shield, Users, Star, Menu, X, ChevronRight, MapPin, Phone, Mail, Clock } from 'lucide-angular';
 
@@ -38,7 +38,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     },
     {
       icon: 'Shield',
-      title: 'Viaja seguro',
+      title: 'Viaja seguro nene',
       description: 'Comparte tu viaje con familiares en tiempo real y viaja con total tranquilidad'
     },
     {
