@@ -1,0 +1,55 @@
+name: 🚀 Deploy Angular to tubuentaxi.com
+
+on:
+  push:
+    branches:
+      - main  # se ejecuta cuando hagas push a la rama main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🧩 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'  # cambia si tu Angular usa otra versión
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🏗️ Build Angular app
+        run: npm run build -- --configuration production
+
+      - name: 🧹 Clean old files on server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            rm -rf /var/www/tubuentaxi/dist/*
+            echo "🧹 Archivos antiguos eliminados."
+
+      - name: 🚀 Deploy new build to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          source: "dist/**"
+          target: "/var/www/tubuentaxi/dist/"
+          strip_components: 1
+
+      - name: 🔄 Reload NGINX (opcional)
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            sudo systemctl reload nginx
+            echo "✅ NGINX recargado correctamente."
