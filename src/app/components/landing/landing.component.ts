@@ -38,7 +38,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     },
     {
       icon: 'Shield',
-      title: 'Viaja seguro nene',
+      title: 'Viaja seguro',
       description: 'Comparte tu viaje con familiares en tiempo real y viaja con total tranquilidad'
     },
     {
