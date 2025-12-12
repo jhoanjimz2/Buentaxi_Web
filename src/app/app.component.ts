@@ -1,13 +1,16 @@
-import { Component }        from '@angular/core';
-import { LandingComponent } from './components/landing/landing.component';
+// ============================================
+// app.component.ts
+// ============================================
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [LandingComponent],
-  template: '<app-landing></app-landing>',
-  styleUrl: './app.component.scss'
+  imports: [RouterOutlet],
+  template: '<router-outlet></router-outlet>',
+  styles: []
 })
 export class AppComponent {
-  title = 'landing-page-moderna'
+  title = 'buentaxi';
 }

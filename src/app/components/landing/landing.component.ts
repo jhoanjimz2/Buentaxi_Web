@@ -1,14 +1,15 @@
 // ============================================
 // landing.component.ts
 // ============================================
-import { Component, OnInit, OnDestroy, HostListener }                                                  from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { CommonModule }                                                                                from '@angular/common';
+import { RouterLink }                                                                                  from '@angular/router';
 import { LucideAngularModule, Shield, Users, Star, Menu, X, ChevronRight, MapPin, Phone, Mail, Clock } from 'lucide-angular';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, RouterLink, LucideAngularModule],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.scss'
 })
@@ -128,21 +129,16 @@ export class LandingComponent implements OnInit, OnDestroy {
   downloadApp() {
     const userAgent = navigator.userAgent || navigator.vendor;
 
-    // Detectar iOS (iPhone, iPad, iPod)
     if (/iPad|iPhone|iPod/.test(userAgent)) {
-      // Redirigir a App Store (reemplaza con tu URL cuando esté disponible)
       window.location.href = 'https://apps.apple.com/app/buentaxi';
       return;
     }
 
-    // Detectar Android
     if (/android/i.test(userAgent)) {
-      // Redirigir a Google Play Store
       window.location.href = 'https://play.google.com/store/apps/details?id=gov.co.santamarta.buentaxiapp&hl=es_CO';
       return;
     }
 
-    // Para desktop o dispositivos no reconocidos, redirigir a Play Store por defecto
     window.location.href = 'https://play.google.com/store/apps/details?id=gov.co.santamarta.buentaxiapp&hl=es_CO';
   }
 }

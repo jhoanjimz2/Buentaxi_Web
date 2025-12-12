@@ -1,0 +1,518 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
+
+  <!-- Animated Background -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="relative z-50 px-6 py-4 backdrop-blur-lg bg-white/10 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <div class="text-4xl">🚖</div>
+        <span class="text-2xl font-bold">BUENTAXI</span>
+      </div>
+
+      <a routerLink="/"
+         class="flex items-center space-x-2 px-6 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+        <lucide-angular [img]="ArrowLeft" class="w-5 h-5"></lucide-angular>
+        <span>Volver al inicio</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="policies-container relative z-10">
+    <div class="policies-content">
+
+      <!-- Header -->
+      <header class="policies-header">
+        <div class="header-decoration"></div>
+        <div class="header-content">
+          <div class="logo-section">
+            <div class="logo-badge">
+              <span class="taxi-icon">🚖</span>
+            </div>
+            <h1>BUENTAXI</h1>
+          </div>
+          <h2>Términos y Condiciones de Uso</h2>
+          <p class="subtitle">Política de Privacidad, Cookies y Propiedad Intelectual</p>
+          <div class="update-badge">
+            <span class="update-icon">📅</span>
+            <span>Última actualización: {{ lastUpdate }}</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="policies-body">
+
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+          <div class="welcome-icon">👋</div>
+          <h3>Bienvenido a SICTAXI-BUENTAXI</h3>
+          <p>
+            Bienvenido a la aplicación móvil y plataforma digital <strong>SICTAXI-BUENTAXI</strong>
+            (en adelante, "la App" o "la Plataforma"). El registro y uso de BUEN TAXI y nuestros
+            servicios implica la aceptación expresa de los presentes Términos y Condiciones, así
+            como de la Política de Privacidad, la Política de Cookies y el Aviso de Propiedad
+            Intelectual aquí contenidos.
+          </p>
+          <div class="highlight-box">
+            <div class="highlight-icon">🔒</div>
+            <p>
+              En SICTAXI-BUEN TAXI nos tomamos en serio la protección de tus datos personales.
+              Esta Política describe cómo recolectamos, usamos, compartimos y protegemos tu
+              información cuando utilizas nuestra aplicación.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sección 1: Términos y Condiciones -->
+        <section class="policy-section">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Términos y Condiciones de Uso</h2>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">📋</span> Definiciones</h3>
+            <div class="definition-grid">
+              <div class="definition-card">
+                <div class="definition-icon">👤</div>
+                <h4>Usuario</h4>
+                <p>Persona natural que descarga la App y utiliza sus funciones para consultar, cotizar, solicitar, compartir y calificar servicios de taxi.</p>
+              </div>
+              <div class="definition-card">
+                <div class="definition-icon">🚗</div>
+                <h4>Conductor</h4>
+                <p>Persona natural afiliada a una empresa de taxis que se registra en la App BUENTAXI para recibir solicitudes de servicio.</p>
+              </div>
+              <div class="definition-card">
+                <div class="definition-icon">🏢</div>
+                <h4>Empresa de Taxis</h4>
+                <p>Persona jurídica legalmente constituida para prestar servicios de transporte público tipo Taxi que registra a sus conductores en SICTAXI.</p>
+              </div>
+              <div class="definition-card">
+                <div class="definition-icon">🏛️</div>
+                <h4>Corporación Innlab</h4>
+                <p>Responsable del tratamiento de datos y titular de SICTAXI-BUENTAXI.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">🎯</span> Objeto</h3>
+            <div class="content-box">
+              <p>
+                La App funciona como un <strong>intermediario digital</strong> que permite a los ciudadanos:
+              </p>
+              <ul class="feature-list">
+                <li><span class="check-icon">✓</span> Consultar qué conductor maneja un taxi con determinada placa</li>
+                <li><span class="check-icon">✓</span> Cotizar carreras</li>
+                <li><span class="check-icon">✓</span> Solicitar y compartir el servicio a través de WhatsApp</li>
+                <li><span class="check-icon">✓</span> Compartir información del viaje con familiares</li>
+                <li><span class="check-icon">✓</span> Calificar el servicio recibido</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">📝</span> Registro y uso de la App</h3>
+            <ul class="standard-list">
+              <li>El registro de conductores y empresas de taxis requiere el suministro de información veraz y verificable.</li>
+              <li>El usuario ciudadano podrá acceder a la App sin registro, salvo que se requiera información básica para ciertas funcionalidades.</li>
+              <li>Innlab se reserva el derecho de suspender o eliminar cuentas en caso de información falsa, uso fraudulento o incumplimiento de estos términos.</li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">⚖️</span> Limitación de responsabilidad</h3>
+            <div class="warning-box">
+              <div class="warning-icon">⚠️</div>
+              <ul class="standard-list">
+                <li>La App no presta directamente el servicio de transporte, únicamente facilita la conexión entre usuarios, conductores y empresas de taxis.</li>
+                <li>Corporación Innlab no será responsable por accidentes, retrasos, conductas de los conductores ni calidad del servicio de transporte.</li>
+                <li>La App provee herramientas de seguridad (compartir viaje con familiares) pero no garantiza la eliminación total de riesgos inherentes al transporte.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">🚫</span> Prohibiciones</h3>
+            <ul class="prohibition-list">
+              <li><span class="x-icon">✗</span> Suplantar identidades o falsificar documentos.</li>
+              <li><span class="x-icon">✗</span> Usar la App con fines fraudulentos o contrarios a la ley.</li>
+              <li><span class="x-icon">✗</span> Manipular el sistema de calificaciones.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Sección 2: Política de Privacidad -->
+        <section class="policy-section">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Política de Privacidad y Tratamiento de Datos</h2>
+          </div>
+
+          <div class="info-box primary">
+            <div class="info-box-header">
+              <span class="info-icon">🏢</span>
+              <h4>Responsable del Tratamiento</h4>
+            </div>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="label">Razón social:</span>
+                <span class="value">INNLAB S.A.S.</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Domicilio:</span>
+                <span class="value">Santa Marta, Magdalena, Colombia</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Correo electrónico:</span>
+                <span class="value">buentaxicol&#64;gmail.com</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Calidad:</span>
+                <span class="value">Responsable del Tratamiento de Datos Personales</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="intro-text">
+            Corporación Innlab, identificada en Colombia como responsable del tratamiento de datos
+            personales, informa que los datos suministrados por conductores, usuarios ciudadanos
+            y empresas de taxis son necesarios para el correcto funcionamiento de la App.
+          </p>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">📊</span> Datos recolectados</h3>
+            <p>Dependiendo del tipo de usuario y de la funcionalidad, recolectamos:</p>
+
+            <div class="data-cards">
+              <div class="data-card">
+                <div class="data-card-header">
+                  <span class="data-icon">👥</span>
+                  <h4>Usuarios (pasajeros)</h4>
+                </div>
+                <ul>
+                  <li>Nombre</li>
+                  <li>Número de teléfono</li>
+                  <li>Correo electrónico</li>
+                  <li>Ubicación</li>
+                  <li>Historial de viajes</li>
+                  <li>Calificaciones</li>
+                </ul>
+              </div>
+
+              <div class="data-card">
+                <div class="data-card-header">
+                  <span class="data-icon">🚕</span>
+                  <h4>Conductores/taxistas</h4>
+                </div>
+                <ul>
+                  <li>Nombre</li>
+                  <li>Número de identificación</li>
+                  <li>Datos de contacto</li>
+                  <li>Placa y número de taxi</li>
+                  <li>Datos del vehículo</li>
+                  <li>Calificaciones</li>
+                  <li>Empresa afiliada</li>
+                </ul>
+              </div>
+
+              <div class="data-card">
+                <div class="data-card-header">
+                  <span class="data-icon">🏢</span>
+                  <h4>Empresas</h4>
+                </div>
+                <ul>
+                  <li>Nombre</li>
+                  <li>NIT</li>
+                  <li>Login</li>
+                  <li>Información de taxis afiliados</li>
+                  <li>Conductores vinculados</li>
+                  <li>Disponibilidad del servicio</li>
+                </ul>
+              </div>
+
+              <div class="data-card">
+                <div class="data-card-header">
+                  <span class="data-icon">💻</span>
+                  <h4>Datos técnicos</h4>
+                </div>
+                <ul>
+                  <li>ID de dispositivo</li>
+                  <li>Dirección IP</li>
+                  <li>Sistema operativo</li>
+                  <li>Versión de la app</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">🎯</span> Finalidades</h3>
+            <div class="purpose-grid">
+              <div class="purpose-item">
+                <span class="purpose-icon">🔗</span>
+                <p>Permitir la conexión entre usuarios, conductores y empresas</p>
+              </div>
+              <div class="purpose-item">
+                <span class="purpose-icon">👤</span>
+                <p>Conocer quién te transporta, mostrar nombre, placa, empresa y calificación</p>
+              </div>
+              <div class="purpose-item">
+                <span class="purpose-icon">🛡️</span>
+                <p>Garantizar la seguridad al compartir datos del viaje con familiares</p>
+              </div>
+              <div class="purpose-item">
+                <span class="purpose-icon">💰</span>
+                <p>Cotizar y estimar el costo del viaje según origen y destino</p>
+              </div>
+              <div class="purpose-item">
+                <span class="purpose-icon">⭐</span>
+                <p>Permitir la calificación del servicio y generar métricas de calidad</p>
+              </div>
+              <div class="purpose-item">
+                <span class="purpose-icon">📜</span>
+                <p>Cumplir con obligaciones legales y regulatorias</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">📍</span> Origen de los datos personales</h3>
+            <p>Los datos tratados en BUEN TAXI provienen de:</p>
+            <ol class="origin-list">
+              <li>
+                <span class="number-badge">1</span>
+                <div>
+                  <strong>Usuarios (pasajeros):</strong> al registrarse y usar la aplicación.
+                </div>
+              </li>
+              <li>
+                <span class="number-badge">2</span>
+                <div>
+                  <strong>Conductores/taxistas:</strong> al crear su perfil y prestar servicios a través de la plataforma.
+                </div>
+              </li>
+              <li>
+                <span class="number-badge">3</span>
+                <div>
+                  <strong>Empresas vinculadas a través de SICTAXI:</strong> que suministran la información de vehículos, conductores y servicios disponibles en su flota de transporte.
+                </div>
+              </li>
+            </ol>
+            <div class="alert-box">
+              <span class="alert-icon">⚠️</span>
+              <p>
+                Si los usuarios, taxistas o empresas no suministran los datos requeridos, no será
+                posible el uso de la aplicación ni la prestación del servicio.
+              </p>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">👥</span> Responsabilidad sobre los datos</h3>
+            <div class="responsibility-cards">
+              <div class="resp-card">
+                <div class="resp-header">
+                  <span class="resp-icon">🏛️</span>
+                  <h4>INNLAB S.A.S.</h4>
+                </div>
+                <p>Responsable del Tratamiento, define los fines y medios.</p>
+              </div>
+              <div class="resp-card">
+                <div class="resp-header">
+                  <span class="resp-icon">👤</span>
+                  <h4>Usuarios y conductores</h4>
+                </div>
+                <p>Responsables de la veracidad y legitimidad de los datos que suministran.</p>
+              </div>
+              <div class="resp-card">
+                <div class="resp-header">
+                  <span class="resp-icon">🏢</span>
+                  <h4>Empresas</h4>
+                </div>
+                <p>Responsables de la exactitud y permiso anticipado de la información de taxis y conductores vinculados.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">⚖️</span> Derechos de los titulares</h3>
+            <div class="rights-box">
+              <p>
+                De acuerdo con la <strong>Ley 1581 de 2012</strong>, los titulares pueden ejercer sus derechos de:
+              </p>
+              <div class="rights-grid">
+                <div class="right-item">
+                  <span class="right-icon">🔍</span>
+                  <span>Acceso</span>
+                </div>
+                <div class="right-item">
+                  <span class="right-icon">✏️</span>
+                  <span>Rectificación</span>
+                </div>
+                <div class="right-item">
+                  <span class="right-icon">🔄</span>
+                  <span>Actualización</span>
+                </div>
+                <div class="right-item">
+                  <span class="right-icon">🗑️</span>
+                  <span>Supresión</span>
+                </div>
+                <div class="right-item">
+                  <span class="right-icon">🚫</span>
+                  <span>Revocatoria</span>
+                </div>
+              </div>
+              <div class="contact-email">
+                <span class="email-icon">📧</span>
+                <a [href]="emailLink">buentaxicol&#64;gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">⏱️</span> Conservación de datos</h3>
+            <div class="content-box">
+              <p>
+                Los datos se conservarán mientras el usuario tenga relación activa con la App o por
+                el tiempo requerido legalmente.
+              </p>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">🔒</span> Seguridad</h3>
+            <div class="security-box">
+              <div class="security-icon">🛡️</div>
+              <p>
+                Adoptamos medidas técnicas y organizativas para proteger la información. Sin embargo,
+                el usuario reconoce que ningún sistema en internet es 100% seguro y no se responsabiliza
+                por fallas en plataformas externas como WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3><span class="subsection-icon">🌐</span> Transferencias y transmisiones</h3>
+            <ul class="standard-list">
+              <li>Los datos podrán ser compartidos con empresas, la plataforma SICTAXI y proveedores de servicios tecnológicos.</li>
+              <li>Si se almacenan en servidores fuera de Colombia, se garantizarán estándares adecuados de protección conforme a la Superintendencia de Industria y Comercio.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Sección 3: Cookies -->
+        <section class="policy-section">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Política de Cookies</h2>
+          </div>
+
+          <div class="cookies-intro">
+            <div class="cookie-icon-large">🍪</div>
+            <p>
+              La App y el sitio web de BUEN TAXI utilizan cookies y tecnologías similares para:
+            </p>
+          </div>
+
+          <div class="cookies-grid">
+            <div class="cookie-card">
+              <span class="cookie-icon">💾</span>
+              <h4>Recordar preferencias</h4>
+              <p>Guardamos tus configuraciones para mejorar tu experiencia</p>
+            </div>
+            <div class="cookie-card">
+              <span class="cookie-icon">📊</span>
+              <h4>Analizar tráfico</h4>
+              <p>Medimos el uso de la app para optimizarla</p>
+            </div>
+            <div class="cookie-card">
+              <span class="cookie-icon">🎯</span>
+              <h4>Personalizar contenido</h4>
+              <p>Adaptamos la información a tus necesidades</p>
+            </div>
+          </div>
+
+          <div class="content-box">
+            <p>
+              El usuario puede administrar o eliminar cookies desde la configuración de su navegador.
+            </p>
+          </div>
+        </section>
+
+        <!-- Sección 4: Propiedad Intelectual -->
+        <section class="policy-section">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">Aviso de Propiedad Intelectual</h2>
+          </div>
+
+          <div class="ip-box">
+            <div class="ip-icon">©</div>
+            <p>
+              La App, el software, el diseño, código, los logos, la base de datos y demás elementos
+              distintivos son de <strong>titularidad exclusiva de Corporación Innlab</strong>.
+            </p>
+          </div>
+
+          <div class="ip-rules">
+            <div class="ip-rule">
+              <span class="rule-icon">🚫</span>
+              <p>Se prohíbe su uso sin autorización previa y escrita</p>
+            </div>
+            <div class="ip-rule">
+              <span class="rule-icon">⛔</span>
+              <p>No se permite copiar, modificar, distribuir o comercializar nuestra propiedad intelectual</p>
+            </div>
+            <div class="ip-rule">
+              <span class="rule-icon">⚖️</span>
+              <p>El mal uso podrá dar lugar a acciones legales</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección 5: Cambios -->
+        <section class="policy-section">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title">Cambios a las Políticas</h2>
+          </div>
+
+          <div class="changes-box">
+            <span class="changes-icon">🔄</span>
+            <p>
+              Corporación Innlab podrá modificar estos términos y políticas en cualquier momento.
+              Las actualizaciones se publicarán en la App con la fecha de última modificación.
+              El uso posterior de la App implica la aceptación de los cambios.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="policies-footer">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <span class="taxi-icon">🚖</span>
+            <span class="brand-name">BUENTAXI</span>
+          </div>
+          <p class="copyright">© {{ currentYear }} INNLAB S.A.S. - SICTAXI-BUENTAXI</p>
+          <p class="footer-contact">
+            Para consultas o ejercer tus derechos:<br>
+            <a [href]="emailLink" class="email-link">
+              <span class="email-icon-footer">📧</span>
+              buentaxicol&#64;gmail.com
+            </a>
+          </p>
+          <div class="footer-decoration"></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
